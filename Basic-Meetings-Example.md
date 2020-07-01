@@ -66,8 +66,8 @@ configuration across an enterprise.
 Now that we have a skeleton Gradle project to build on, the next step is to 
 configure the settings for using SE Tools and apply the MeetingsPlugin.  
 Modify the build.gradle file to include a buildscript block with the Maven 
-Central and SE Tools repositories as shown below.
-[build.gradle](https://github.com/mfisch2011/setools/blob/0f015bf8508e1ff18c5af65df3691ca86a72f4c6/basic-meetings-example/examples/basic-meetings-example/build.gradle)
+Central and SE Tools repositories as shown below.    
+**Source: **[build.gradle](https://github.com/mfisch2011/setools/blob/0f015bf8508e1ff18c5af65df3691ca86a72f4c6/examples/basic-meetings-example/build.gradle)
 
     buildscript {
         repositories {
