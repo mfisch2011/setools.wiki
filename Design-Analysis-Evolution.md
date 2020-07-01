@@ -38,3 +38,5 @@ As an extension and an example of the benefits for modeling meetings, a plugin f
 The original toolset used the Eclipse UML2 and Papyrus SysML APIs to perform modeling.  The decision to use the Eclipse APIs was made to use a widely available Open Source API available for Java.  Both Eclipse UML2 and Papyrus SysML are widely used and supported.  As an added bonus, they are already available into the development tool currently in use (i.e. same modeling and programming tool).
 
 #### Examples
+[Basic Meetings Example](https://github.com/mfisch2011/setools/wiki/Basic-Meetings-Example)
+

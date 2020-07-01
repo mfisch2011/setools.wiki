@@ -1,0 +1,77 @@
+# Basic Meetings Example
+The basic example for the SE Tools MeetingsPlugin demonstrates a single 
+meeting with a defined name, location, date, time, attendees, and a 
+simple meeting agenda.
+
+# Project Initialization
+Like any Gradle project a SE Tools project can be created manually or using 
+the Gradle InitPlugin tool.  Here we will demonstrate gradle init to 
+illustrate the concept of Gradle Wrapper.
+
+## Create a Skeleton Gradle Project
+To initialize a skeleton project using the Gradle InitPlugin run the 
+following in the project root directory:
+<code>gradle init</code>
+
+Gradle prompts the user to select a project type.  For the purposes of 
+demonstrating SE Tools select a basic project, though any project type can 
+use the SE Tools plugins.
+
+Next Gradle prompts the user to select the build script Domain Specific 
+Language (DSL).  For this example we select Groovy, though Koltin is 
+acceptable with the proper modifications to the build script syntax.
+
+The last parameter, for a basic Gradle project, is the project name.  We 
+will use the default value, which is the project root directory name.
+
+After Gradle completes the init task, the project directory should look like:
+├── build.gradle
+├── gradle
+│   └── wrapper
+│       ├── gradle-wrapper.jar
+│       └── gradle-wrapper.properties
+├── gradlew
+├── gradlew.bat
+└── settings.gradle
+
+### Project Scripts
+Gradle projects can have many standard and custom build scripts.  The primary 
+standard scripts are build.gradle, gradle.properties, and settings.gradle.  
+The build.gradle script is the only required project script.  The 
+settings.gradle is a special settings script that may only exist in the root 
+directory of a multi-project configuration.  The gradle.properties file is a 
+standard Java formatted properties file useful for setting properties used by 
+the build scripts.  The properties in the project's gradle.properties file 
+are merged with those in the ./gradle/gradle.properties file under the user's 
+home directory.  While not explored in this example, the gradle.properties 
+file in the user's home directory is useful for setting global properties 
+necessary for Gradle to function properly, but that are not really part of 
+the Gradle project and may vary from developer to developer.  This example 
+only uses the build.gradles script.  See the 
+[Gradle Documentation](https://docs.gradle.org/current/userguide/userguide.html) 
+for complete information about build scripts.
+
+The gradlew and gradlew.bat scripts and the gradle directory are not required 
+for Gradle projects.  The Gradle InitPlugin creates these for using Gradle 
+Wrapper.  Gradle Wrapper is a script for invoking a specific version of 
+Gradle, which helps standardize builds and execution by users with different 
+workstation configurations.  Gradle Wrapper is also useful for deployment 
+since it is a compact (approx 56 kB) application that fetches, configures 
+and executes the full Gradle installation.  **Note:** It is possible to spin 
+custom Gradle Wrappers, which can be useful for standardizing settings and 
+configuration across an enterprise.
+
+### Applying SE Tools MeetingsPlugin
+Now that we have a skeleton Gradle project to build on, the next step is to 
+configure the settings for using SE Tools and apply the MeetingsPlugin.  
+Modify the build.gradle file to include a buildscript block with the Maven 
+Central and SE Tools repositories as shown below.
+
+<code>
+buildscript {
+	repositories {
+		mavenCentral()
+		maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
+	}
+}
+</code>
