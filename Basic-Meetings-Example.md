@@ -24,7 +24,7 @@ acceptable with the proper modifications to the build script syntax.
 The last parameter, for a basic Gradle project, is the project name.  We 
 will use the default value, which is the project root directory name.
 
-After Gradle completes the init task, the project directory should look like:
+After Gradle completes the init task, the project directory should look like:    
 ├── build.gradle    
 ├── gradle    
 │   └── wrapper    
