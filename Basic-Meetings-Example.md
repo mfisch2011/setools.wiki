@@ -9,7 +9,7 @@ the Gradle InitPlugin tool.  Here we will demonstrate gradle init to
 illustrate the concept of Gradle Wrapper.
 
 ## Create a Skeleton Gradle Project
-**Note: ** Those familiar with Gradle can skip to [Applying SE Tools MeetingsPlugin](#applying-se-tools-meetingsplugin)
+**Note:** Those familiar with Gradle can skip to [Applying SE Tools MeetingsPlugin](#applying-se-tools-meetingsplugin)
 To initialize a skeleton project using the Gradle InitPlugin run the 
 following in the project root directory:
 <code>gradle init</code>
@@ -67,8 +67,7 @@ Now that we have a skeleton Gradle project to build on, the next step is to
 configure the settings for using SE Tools and apply the MeetingsPlugin.  
 Modify the build.gradle file to include a buildscript block with the Maven 
 Central and SE Tools repositories as shown below.    
-**Source: ** 
-[build.gradle](https://github.com/mfisch2011/setools/blob/0f015bf8508e1ff18c5af65df3691ca86a72f4c6/examples/basic-meetings-example/build.gradle)
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/0f015bf8508e1ff18c5af65df3691ca86a72f4c6/examples/basic-meetings-example/build.gradle)
 
     buildscript {
         repositories {
