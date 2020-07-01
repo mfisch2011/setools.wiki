@@ -116,7 +116,7 @@ dependencies execution is halted with an error message.
 The last step is to apply the MeetingsPlugin to the project, which makes 
 the APIs and tasks available to the project.  There are two methods to 
 apply a plugin to a Gradle project.  Here we use the legacy apply method.    
-**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/6e356bfa830374783df7662467131afa25f526dc/examples/basic-meetings-example/build.gradle)
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/643eb4b5e9a374813b283ad825d699bad6c878a3/examples/basic-meetings-example/build.gradle)
 
     buildscript {
         repositories {
