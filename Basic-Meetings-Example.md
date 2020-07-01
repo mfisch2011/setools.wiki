@@ -76,3 +76,5 @@ Central and SE Tools repositories as shown below.
         }
     }
 
+The Maven Central repository is required to resolve most of the required dependencies.  The second Maven style repository is for the SE Tools nightly build repository that maintained inside the SE Tools GitHub repository.  **Note:** The nightly build repository is only used in the example until we have our first release.  All links to the nightly build repository will be changed after the first release.
+
