@@ -68,11 +68,10 @@ configure the settings for using SE Tools and apply the MeetingsPlugin.
 Modify the build.gradle file to include a buildscript block with the Maven 
 Central and SE Tools repositories as shown below.
 
-<code>
     buildscript {
-     repositories {
-      mavenCentral()
-    	maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
-    	}
+        repositories {
+            mavenCentral()
+           maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
+        }
     }
-</code>
+
