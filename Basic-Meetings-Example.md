@@ -211,7 +211,7 @@ Output:
     Pattern: build<ConfigurationName>: Assembles the artifacts of a configuration.
     Pattern: upload<ConfigurationName>: Assembles and uploads the artifacts belonging to a configuration.
 
-As shown in the output above, none of the meeting lifecycle tasks are available.  This is because the meeting lifecycle tasks are dynamically created for each meeting.  In order to make the meeting lifecycle tasks we first need to define a meeting.  To define project meetings we need to define an instance of the meetingsPlugin extension and one or more meeting.  For the basic meeting example we define a single meeting below.
+As shown in the output above, none of the meeting lifecycle tasks are available.  This is because the meeting lifecycle tasks are dynamically created for each meeting.  In order to make the meeting lifecycle tasks we first need to define a meeting.  To define project meetings we need to define an instance of the meetingsPlugin extension and one or more meetings.  For the basic meeting example we define a single meeting below.
 
 **Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/643eb4b5e9a374813b283ad825d699bad6c878a3/examples/basic-meetings-example/build.gradle)
 
