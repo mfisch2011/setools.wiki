@@ -156,3 +156,107 @@ draftXxxSlides, assembleXxxPresentation, publishXxxPresentation, and
 publishXxxMinutes) available to the project.  These tasks make use of the 
 Meetings DSL in the "meetingsPlugin" to generate and publish draft agendas, 
 minutes, slides, and presentations.
+
+### Executing MeetingsPlugin
+The MeetingsPlugin creates a separate build and publish lifecycle that for 
+each defined meeting.  These lifecycles are also separated from the 
+traditional Gradle build lifecycle.  This is done to allow the meeting 
+artifact generation and publishing to live side-by-side with traditional 
+Gradle builds without causing un-intended behavior.
+
+After applying the MeetingsPlugin run the following to see the project tasks.
+
+    gradle tasks --all
+    
+Output:    
+
+    Build tasks
+    -----------
+    assemble - Assembles the outputs of this project.
+    build - Assembles and tests this project.
+    buildDependents - Assembles and tests this project and all projects that depend on it.
+    buildNeeded - Assembles and tests this project and all projects it depends on.
+    clean - Deletes the build directory.
+    
+    Build Setup tasks
+    -----------------
+    init - Initializes a new Gradle build.
+    wrapper - Generates Gradle wrapper files.
+    
+    Help tasks
+    ----------
+    buildEnvironment - Displays all buildscript dependencies declared in root project 'basic-meetings-example'.
+    components - Displays the components produced by root project 'basic-meetings-example'. [incubating]
+    dependencies - Displays all dependencies declared in root project 'basic-meetings-example'.
+    dependencyInsight - Displays the insight into a specific dependency in root project 'basic-meetings-example'.
+    dependentComponents - Displays the dependent components of components in root project 'basic-meetings-example'. [incubating]
+    help - Displays a help message.
+    model - Displays the configuration model of root project 'basic-meetings-example'. [incubating]
+    outgoingVariants - Displays the outgoing variants of root project 'basic-meetings-example'.
+    projects - Displays the sub-projects of root project 'basic-meetings-example'.
+    properties - Displays the properties of root project 'basic-meetings-example'.
+    tasks - Displays the tasks runnable from root project 'basic-meetings-example'.
+    
+    Verification tasks
+    ------------------
+    check - Runs all checks.
+    
+    Other tasks
+    -----------
+    prepareKotlinBuildScriptModel
+    
+    Rules
+    -----
+    Pattern: clean<TaskName>: Cleans the output files of a task.
+    Pattern: build<ConfigurationName>: Assembles the artifacts of a configuration.
+    Pattern: upload<ConfigurationName>: Assembles and uploads the artifacts belonging to a configuration.
+
+As shown in the output above, none of the meeting lifecycle tasks are available.  This is because the meeting lifecycle tasks are dynamically created for each meeting.  In order to make the meeting lifecycle tasks we first need to define a meeting.  To define project meetings we need to define an instance of the meetingsPlugin extension and one or more meeting.  For the basic meeting example we define a single meeting below.
+
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/6e356bfa830374783df7662467131afa25f526dc/examples/basic-meetings-example/build.gradle)
+
+    meetingsPlugin {
+        meetings {
+            //our first meeting
+            meeting {
+                name = "Test Meeting"
+                location = "Super Secret Conference Room"
+                time = "14:00"
+                date = "1/1/2020"
+                attendees = ["Billy Joe Bob","Suzy Q."]
+            }
+        }
+    }
+
+Now we re-run  
+    gradle task --all
+
+Output:
+    ....
+    Test Meeting tasks
+    ------------------
+    assembleTestMeetingPresentation - Assemble the presentation for the Test Meeting
+    draftTestMeetingAgenda - Draft the agenda for the Test Meeting
+    draftTestMeetingAgendaSlide - Draft the agenda slide for the Test Meeting
+    draftTestMeetingBackupsSlide - Draft the backups slide for the Test Meeting
+    draftTestMeetingMinutes - Draft the minutes for the Test Meeting
+    draftTestMeetingSlides - Draft the slides for the Test Meeting
+    draftTestMeetingTitleSlide - Draft the title slide for the Test Meeting
+    publishTestMeetingMinutes - Publish the minutes for the Test Meeting
+    publishTestMeetingPresentation - Publish the presentation for the Test Meeting
+    testMeeting - The milestone or culminating task for the Test Meeting
+    ....
+
+We see that the project now has a set meeting lifecycle tasks for Test Meeting.
+
+To generate and publish meeting artifacts you can either run each task 
+individually, or run the target task (i.e. assembleXxxPresentation or 
+publishXxxPresentation) which will run all dependent tasks.  The difference 
+between assembleXxxPresentation and publishXxxPresentation is that 
+publishXxxPresentation copies the assembled presentation to the configured 
+publishing location.  Here we run assembleXxxPresentation.
+
+    gradle assembleTestMeetingPresentation
+
+After execution the project structure is shown below:    
+
