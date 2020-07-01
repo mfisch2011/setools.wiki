@@ -287,13 +287,6 @@ occur if they were maintained in a more traditional Gradle location such as
 resources.
 
 The slides show:
-[[/assets/images/testMeetingTitleSlide1.png|Test Meeting Title Slide]]
-[[/assets/images/testMeetingAgendaSlide1.png|Test Meeting Title Slide]]
-[[/assets/images/testMeetingBackupsSlide1.png|Test Meeting Title Slide]]
-
-The presentation shows:
-<object data="/assets/pdf/testMeetingPresentation1.pdf" type="application/pdf" width="700px" height="700px">
-    <embed src="http://yoursite.com/the.pdf">
-        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="https://github.com/mfisch2011/setools/wiki/assets/pdf/testMeetingPresentation1.pdf">Download PDF</a>.</p>
-    </embed>
-</object>
+[[/assets/images/testMeetingTitleSlide1.png|Test Meeting Title Slide =480x640]]
+[[/assets/images/testMeetingAgendaSlide1.png|Test Meeting Title Slide =480x640]]
+[[/assets/images/testMeetingBackupsSlide1.png|Test Meeting Title Slide =480x640]]
