@@ -71,7 +71,7 @@ Central and SE Tools repositories as shown below.
     buildscript {
         repositories {
             mavenCentral()
-           maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
+            maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
         }
     }
 
