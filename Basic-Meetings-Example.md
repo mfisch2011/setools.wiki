@@ -76,5 +76,40 @@ Central and SE Tools repositories as shown below.
         }
     }
 
-The Maven Central repository is required to resolve most of the required dependencies.  The second Maven style repository is for the SE Tools nightly build repository that maintained inside the SE Tools GitHub repository.  **Note:** The nightly build repository is only used in the example until we have our first release.  All links to the nightly build repository will be changed after the first release.
+The Maven Central repository is required to resolve most of the required 
+dependencies.  The second Maven style repository is for the SE Tools 
+nightly build repository that maintained inside the SE Tools GitHub 
+repository.    
+**Note:** The nightly build repository is only used in the example until 
+we have our first release.  All links to the nightly build repository will 
+be changed after the first release.
+
+The next step is to add the MeetingsPlugin as a classpath dependency.  
+This makes the plugin available at run time and allows us to apply the 
+plugin to the project.
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/0f015bf8508e1ff18c5af65df3691ca86a72f4c6/examples/basic-meetings-example/build.gradle)
+
+    buildscript {
+        repositories {
+            mavenCentral() //to resolve most dependencies
+            maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
+        }
+    
+        dependencies {
+		    classpath "setools:meetings-plugin:0.0.0.72"
+	    }
+    }
+
+We use the short convention for the dependency here.  The first part of the 
+dependency "setools" is the group identifier. The second part 
+"meetings-plugin" is the artifact identifier and corresponds to the jar 
+file name.  The last part of the dependency is the version identifier.  See 
+the [Gradle Documentation](https://docs.gradle.org/current/userguide/
+userguide.html) for complete information dependencies.
+
+Adding a classpath dependency imports the dependency into the Gradle runtime 
+classpath making it avialable during execution.  If repositories are 
+properly configured, Gradle will also resolve and import all of the 
+required dependencies.  If Gradle is unable to resolve or import 
+dependencies execution is halted with an error message.
 
