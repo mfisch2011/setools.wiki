@@ -260,6 +260,7 @@ publishing location.  Here we run assembleXxxPresentation.
     gradle assembleTestMeetingPresentation
 
 After execution the project structure is:    
+<pre>
 ├── build.gradle    
 ├── gradle    
 │   └── wrapper    
@@ -275,6 +276,7 @@ After execution the project structure is:
             ├── testMeetingBackupsSlide.pptx    
             ├── testMeetingPresentation.pptx    
             └── testMeetingTitleSlide.pptx    
+</pre>
             
 As shown above, assembleTestMeetingPresentation creates a series of .pptx 
 slides (i.e. testMeetingXxxSlide.pptx) for each section of the meeting.  
