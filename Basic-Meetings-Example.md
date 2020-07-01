@@ -62,7 +62,7 @@ and executes the full Gradle installation.  **Note:** It is possible to spin
 custom Gradle Wrappers, which can be useful for standardizing settings and 
 configuration across an enterprise.
 
-### Applying SE Tools MeetingsPlugin
+## Applying SE Tools MeetingsPlugin
 Now that we have a skeleton Gradle project to build on, the next step is to 
 configure the settings for using SE Tools and apply the MeetingsPlugin.  
 Modify the build.gradle file to include a buildscript block with the Maven 
@@ -157,7 +157,7 @@ publishXxxMinutes) available to the project.  These tasks make use of the
 Meetings DSL in the "meetingsPlugin" to generate and publish draft agendas, 
 minutes, slides, and presentations.
 
-### Executing MeetingsPlugin
+## Executing MeetingsPlugin
 The MeetingsPlugin creates a separate build and publish lifecycle that for 
 each defined meeting.  These lifecycles are also separated from the 
 traditional Gradle build lifecycle.  This is done to allow the meeting 
@@ -259,7 +259,7 @@ publishing location.  Here we run assembleXxxPresentation.
 
     gradle assembleTestMeetingPresentation
 
-After execution the project structure is shown below:    
+After execution the project structure is:    
 ├── build.gradle    
 ├── gradle    
 │   └── wrapper    
@@ -290,3 +290,107 @@ resources.
 <kbd><img src="assets/images/testMeetingTitleSlide1.png" alt="Test Meeting Title Slide" width="400"></kbd>    
 <kbd><img src="assets/images/testMeetingAgendaSlide1.png" alt="Test Meeting Agenda Slide" width="400"></kbd>    
 <kbd><img src="assets/images/testMeetingBackupsSlide1.png" alt="Test Meeting Backups Slide" width="400"></kbd>    
+
+Each meeting generates a title slide, agenda, and backups slide by default.        
+
+## Adding Meeting Topics
+Slides for meeting topics are inserted between the meeting agenda and the 
+backups slide.  To demonstrate this we add two agenda items and two sub 
+topics to Test Meeting.
+
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/e6e21a34b3abd4e7ee96d1ee3cbec8bdc641818a/examples/basic-meetings-example/build.gradle)
+
+    meetingsPlugin {
+        meetings {
+            //our first meeting
+            meeting {
+                name = "Test Meeting"
+                location = "Super Secret Conference Room"
+                time = "14:00"
+                date = "1/1/2020"
+                attendees = ["Billy Joe Bob","Suzy Q."]
+                
+                agenda {
+                    topic { text = "Test Topic 1" }
+                    topic {
+                        text = "Test Topic 2"
+                        formatter = "setools.gradle.tasks.DraftContentSlide"
+                        
+                        subItems {
+                            topic { text = "Sub-Topic A" }
+                            topic { text = "Sub-Topic B" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+The first topic demonstrates the only required field for a topic, the topic 
+text/title.  The second topic demonstrates the formatter field, which is 
+used to control the type of slide generated, and sub-items.
+
+Re-generate the presentation:
+
+    gradle assembleTestPresentation
+    
+After execution the project structure is:    
+├── build.gradle    
+├── gradle    
+│   └── wrapper    
+│       └── gradle-wrapper.properties    
+├── gradlew    
+├── gradlew.bat    
+├── settings.gradle    
+└── src    
+    └── meetings    
+        └── Test Meeting    
+            ├── testMeetingAgenda.docx    
+            ├── testMeetingAgendaSlide.pptx    
+            ├── testMeetingBackupsSlide.pptx    
+            ├── testMeetingPresentation.pptx    
+            ├── testMeetingSubTopicASlide.pptx    
+            ├── testMeetingSubTopicBSlide.pptx    
+            ├── testMeetingTitleSlide.pptx    
+            ├── testMeetingTopic1Slide.pptx    
+            └── testMeetingTopic2Slide.pptx    
+
+The testMeetingTopic1Slide.pptx, testMeetingTopic2Slide.pptx, 
+testMeetingSubTopicASlide.pptx, and testMeetingSubTopicBSlide.pptx were 
+generated for the new agenda items.
+
+**Note:** The testMeetingSubTopicASlide.pptx and 
+testMeetingSubTopicBSlide.pptx are erroneously generated.  An error in 
+the meeting lifecycle registration currently registers tasks for topics 
+with formatter = "setools.gradle.tasks.DraftContentSlide" which are not used 
+(this formatter includes sub-topics as bullets on parent slide).  
+Additionally, these slides are not included by default into the generated 
+presentation which is the intended outcome for this formatter (i.e. a single 
+slide with bullets).  A future bug fix will remove these extra tasks and 
+their outputs.
+
+If you examine the modification times for all of the .pptx files you will 
+see that testMeetingAgendaSlide.pptx, testMeetingBackupsSlide.pptx, and 
+testMeetingAgendaSlide.pptx were not modified.  Gradle has an incremental 
+build mechanism that prevents execution of tasks when there are no changes 
+to the inputs.
+
+**Note:** Currently a bug with the task generation process short circuits 
+the incremental build mechanisms.  A bug fix implementing as specialized 
+getInputs() method will map topic and meeting properties to individual 
+task input and output properties.
+
+**Note:** Currently there is a bug in the OOXMLUtils.merge utility.  
+Formatting on the individual slides is correct, but when slides are appended 
+to the presentation using the OOXMLUtils.merge method formatting is not 
+maintained.  The fix will probably require low-level xml merging and 
+namespace resolution.  Since there is also an issue with opening the 
+generated .pptx files in Windows for some unknown reason, this will be put 
+on the back-burner in favor of developing a different, probably LaTex based 
+document generation tool.
+
+## Conclusion
+This is a lot of work for what amounts to a template .pptx file.  However, 
+it establishes an extensible framework that allows us to perform more 
+advanced tasks and document generation.  In the next example we show how to 
+build on this framework to create more advanced meetings.
