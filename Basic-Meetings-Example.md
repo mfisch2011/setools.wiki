@@ -9,6 +9,7 @@ the Gradle InitPlugin tool.  Here we will demonstrate gradle init to
 illustrate the concept of Gradle Wrapper.
 
 ## Create a Skeleton Gradle Project
+**Note: ** Those familiar with Gradle can skip to [Applying SE Tools MeetingsPlugin](#applying-se-tools-meetingsplugin)
 To initialize a skeleton project using the Gradle InitPlugin run the 
 following in the project root directory:
 <code>gradle init</code>
