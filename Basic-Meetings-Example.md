@@ -108,8 +108,51 @@ the [Gradle Documentation](https://docs.gradle.org/current/userguide/
 userguide.html) for complete information dependencies.
 
 Adding a classpath dependency imports the dependency into the Gradle runtime 
-classpath making it avialable during execution.  If repositories are 
+classpath making it available during execution.  If repositories are 
 properly configured, Gradle will also resolve and import all of the 
 required dependencies.  If Gradle is unable to resolve or import 
 dependencies execution is halted with an error message.
 
+The last step is to apply the MeetingsPlugin to the project, which makes 
+the APIs and tasks available to the project.  There are two methods to 
+apply a plugin to a Gradle project.  Here we use the legacy apply method.    
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/6e356bfa830374783df7662467131afa25f526dc/examples/basic-meetings-example/build.gradle)
+
+    buildscript {
+        repositories {
+            mavenCentral() //to resolve most dependencies
+            maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
+        }
+    
+        dependencies {
+		    classpath "setools:meetings-plugin:0.0.0.72"
+	    }
+    }
+    
+    apply plugin: "setools.gradle.plugins.MeetingsPlugin"
+
+**or**
+
+    buildscript {
+        repositories {
+            mavenCentral() //to resolve most dependencies
+            maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }
+        }
+    
+        dependencies {
+		    classpath "setools:meetings-plugin:0.0.0.72"
+	    }
+    }
+    
+    plugins {
+        id "setools.gradle.plugins.MeetingsPlugin"
+    }
+    
+SE Tools plugins use the fully qualified name for the implementing class.  
+Not all Gradle plugins use this naming convention.  Applying the 
+MeetingsPlugin makes the MeetingsPluginExtension "meetingsPlugin" and the 
+meeting lifecycle tasks (i.e. draftXxxAgenda, draftXxxxMinutes, 
+draftXxxSlides, assembleXxxPresentation, publishXxxPresentation, and 
+publishXxxMinutes) available to the project.  These tasks make use of the 
+Meetings DSL in the "meetingsPlugin" to generate and publish draft agendas, 
+minutes, slides, and presentations.
