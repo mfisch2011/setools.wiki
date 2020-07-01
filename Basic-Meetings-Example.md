@@ -213,7 +213,7 @@ Output:
 
 As shown in the output above, none of the meeting lifecycle tasks are available.  This is because the meeting lifecycle tasks are dynamically created for each meeting.  In order to make the meeting lifecycle tasks we first need to define a meeting.  To define project meetings we need to define an instance of the meetingsPlugin extension and one or more meeting.  For the basic meeting example we define a single meeting below.
 
-**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/6e356bfa830374783df7662467131afa25f526dc/examples/basic-meetings-example/build.gradle)
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/643eb4b5e9a374813b283ad825d699bad6c878a3/examples/basic-meetings-example/build.gradle)
 
     meetingsPlugin {
         meetings {
@@ -232,6 +232,7 @@ Now we re-run
     gradle task --all
 
 Output:
+
     ....
     Test Meeting tasks
     ------------------
