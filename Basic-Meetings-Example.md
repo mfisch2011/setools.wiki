@@ -286,7 +286,7 @@ the project source files.  This prevents unintended behaviors which could
 occur if they were maintained in a more traditional Gradle location such as 
 resources.
 
-The slides show:
-[[/assets/images/testMeetingTitleSlide1.png|Test Meeting Title Slide|width=100]]
-[[/assets/images/testMeetingAgendaSlide1.png|Test Meeting Title Slide|width=100]]
-[[/assets/images/testMeetingBackupsSlide1.png|Test Meeting Title Slide|width=100]]
+**Generated Slides:**
+<img src="assets/images/testMeetingTitleSlide1.png" alt="Test Meeting Title Slide" width="100">
+<img src="assets/images/testMeetingAgendaSlide1.png" alt="Test Meeting Agenda Slide" width="100">
+<img src="assets/images/testMeetingBackupsSlide1.png" alt="Test Meeting Backups Slide" width="100">
