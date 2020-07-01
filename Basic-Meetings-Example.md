@@ -69,10 +69,10 @@ Modify the build.gradle file to include a buildscript block with the Maven
 Central and SE Tools repositories as shown below.
 
 <code>
-buildscript {    
-	repositories {    
-		mavenCentral()    
-		maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" }    
-	}    
-}    
+buildscript { <br />
+	repositories { <br />
+		mavenCentral() <br />
+		maven { url "https://raw.githubusercontent.com/mfisch2011/setools/nightly-releases/repository" } <br />
+	} <br />
+} <br />
 </code>
