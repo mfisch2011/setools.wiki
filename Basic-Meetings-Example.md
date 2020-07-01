@@ -337,6 +337,7 @@ Re-generate the presentation:
     gradle assembleTestPresentation
     
 After execution the project structure is:    
+<pre>
 ├── build.gradle    
 ├── gradle    
 │   └── wrapper    
@@ -356,6 +357,7 @@ After execution the project structure is:
             ├── testMeetingTitleSlide.pptx    
             ├── testMeetingTopic1Slide.pptx    
             └── testMeetingTopic2Slide.pptx    
+</pre>
 
 The testMeetingTopic1Slide.pptx, testMeetingTopic2Slide.pptx, 
 testMeetingSubTopicASlide.pptx, and testMeetingSubTopicBSlide.pptx were 
