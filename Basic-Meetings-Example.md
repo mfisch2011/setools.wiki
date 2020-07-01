@@ -104,8 +104,8 @@ We use the short convention for the dependency here.  The first part of the
 dependency "setools" is the group identifier. The second part 
 "meetings-plugin" is the artifact identifier and corresponds to the jar 
 file name.  The last part of the dependency is the version identifier.  See 
-the [Gradle Documentation](https://docs.gradle.org/current/userguide/
-userguide.html) for complete information dependencies.
+the [Gradle Documentation](https://docs.gradle.org/current/userguide/userguide.html) 
+for complete information dependencies.
 
 Adding a classpath dependency imports the dependency into the Gradle runtime 
 classpath making it available during execution.  If repositories are 
