@@ -86,8 +86,8 @@ be changed after the first release.
 
 The next step is to add the MeetingsPlugin as a classpath dependency.  
 This makes the plugin available at run time and allows us to apply the 
-plugin to the project.
-**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/0f015bf8508e1ff18c5af65df3691ca86a72f4c6/examples/basic-meetings-example/build.gradle)
+plugin to the project.    
+**Source file:** [build.gradle](https://github.com/mfisch2011/setools/blob/6e356bfa830374783df7662467131afa25f526dc/examples/basic-meetings-example/build.gradle)
 
     buildscript {
         repositories {
