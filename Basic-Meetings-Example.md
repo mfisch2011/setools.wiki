@@ -287,6 +287,6 @@ occur if they were maintained in a more traditional Gradle location such as
 resources.
 
 **Generated Slides:**    
-<img src="assets/images/testMeetingTitleSlide1.png" alt="Test Meeting Title Slide" width="400" boarder="10">    
-<img src="assets/images/testMeetingAgendaSlide1.png" alt="Test Meeting Agenda Slide" width="400"  boarder="10">    
-<img src="assets/images/testMeetingBackupsSlide1.png" alt="Test Meeting Backups Slide" width="400"  boarder="10">    
+<kbd><img src="assets/images/testMeetingTitleSlide1.png" alt="Test Meeting Title Slide" width="400"></kbd>    
+<kbd><img src="assets/images/testMeetingAgendaSlide1.png" alt="Test Meeting Agenda Slide" width="400"></kbd>    
+<kbd><img src="assets/images/testMeetingBackupsSlide1.png" alt="Test Meeting Backups Slide" width="400"></kbd>    
