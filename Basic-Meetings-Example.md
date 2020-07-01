@@ -25,14 +25,14 @@ The last parameter, for a basic Gradle project, is the project name.  We
 will use the default value, which is the project root directory name.
 
 After Gradle completes the init task, the project directory should look like:
-├── build.gradle
-├── gradle
-│   └── wrapper
-│       ├── gradle-wrapper.jar
-│       └── gradle-wrapper.properties
-├── gradlew
-├── gradlew.bat
-└── settings.gradle
+├── build.gradle </br>
+├── gradle </br>
+│   └── wrapper </br>
+│       ├── gradle-wrapper.jar </br>
+│       └── gradle-wrapper.properties </br>
+├── gradlew </br>
+├── gradlew.bat </br>
+└── settings.gradle </br>
 
 ### Project Scripts
 Gradle projects can have many standard and custom build scripts.  The primary 
