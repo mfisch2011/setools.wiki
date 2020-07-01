@@ -260,4 +260,40 @@ publishing location.  Here we run assembleXxxPresentation.
     gradle assembleTestMeetingPresentation
 
 After execution the project structure is shown below:    
+├── build.gradle    
+├── gradle    
+│   └── wrapper    
+│       └── gradle-wrapper.properties    
+├── gradlew    
+├── gradlew.bat    
+├── settings.gradle    
+└── src    
+    └── meetings    
+        └── Test Meeting    
+            ├── testMeetingAgenda.docx    
+            ├── testMeetingAgendaSlide.pptx    
+            ├── testMeetingBackupsSlide.pptx    
+            ├── testMeetingPresentation.pptx    
+            └── testMeetingTitleSlide.pptx    
+            
+As shown above, assembleTestMeetingPresentation creates a series of .pptx 
+slides (i.e. testMeetingXxxSlide.pptx) for each section of the meeting.  
+It then assembles the slides into a single presentation (i.e. 
+testMeetingPresentation.pptx).  It also generates a draft meeting agenda 
+(i.e. testMeetingAgenda.docx).  The meeting source documents are maintained 
+in a special "meetings" sourceSet to keep them segregated from the rest of 
+the project source files.  This prevents unintended behaviors which could 
+occur if they were maintained in a more traditional Gradle location such as 
+resources.
 
+The slides show:
+![Test Meeting Title Slide](/assets/images/testMeetingTitleSlide1.png)    
+![Test Meeting Agenda Slide](/assets/images/testMeetingAgendaSlide1.png)    
+![Test Meeting Backups Slide](/assets/images/testMeetingBackupsSlide1.png)    
+
+The presentation shows:
+<object data="http://github.com/mfisch2011/setools/wiki/assets/pdf/testMeetingPresentation1.pdf" type="application/pdf" width="700px" height="700px">
+    <embed src="http://yoursite.com/the.pdf">
+        <p>This browser does not support PDFs. Please download the PDF to view it: <a href="http://github.com/mfisch2011/setools/wiki/assets/pdf/testMeetingPresentation1.pdf">Download PDF</a>.</p>
+    </embed>
+</object>
